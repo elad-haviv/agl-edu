@@ -331,7 +331,7 @@
   function secOhm(a, b) {
     if (a.sec !== b.sec || a.side !== b.side) return Infinity;
     if (a.pin === b.pin) return 0.02;
-    if (a.side === "L") return secFault(a.sec, "lamp", "fixture") ? Infinity : st.replaced.has(`l:${a.sec}`) ? 1.21 : 1.38;
+    if (a.side === "L") return secFault(a.sec, "lamp", "fixture") ? Infinity : st.replaced.has(`l:${a.sec}`) ? 0.27 : 0.3;
     return secFault(a.sec, "txrshort") ? 0.04 : 0.36;
   }
   function secIns(info, t) {
@@ -529,7 +529,7 @@
     const lab = id => (id ? termInfo(id).label : T("not connected"));
     return () => T("{where}, {v} for {t}. LINE on {red}, EARTH on {black}: {r}", {
       where: placeName(loc), v: v || vText(0), t: iso(mmss(t)), red: lab(red), black: lab(black), r: iso(reading)
-    }) + (pi ? " · PI " + iso(pi.toFixed(1)) : "");
+    }) + (pi ? " · R60/R15 " + iso(pi.toFixed(1)) : "");
   }
 
   function finish() {
@@ -1298,8 +1298,8 @@
     [[1, "1 MΩ"], [100, "100 MΩ"], [1e4, "10 GΩ"]].forEach(([r, l]) => { s += `<path class="grid" d="M652,${gy(r)} H968"/><text class="gl" x="648" y="${gy(r) + 4}" text-anchor="end">${l}</text>`; });
     [15, 60].forEach(t => { s += `<path class="grid t" d="M${gx(t)},462 V554"/><text class="gl" x="${gx(t) + 3}" y="472">${t} s</text>`; });
     if (curve.length > 1) s += `<polyline class="curve" points="${curve.map(c => `${gx(c[0]).toFixed(1)},${gy(c[1]).toFixed(1)}`).join(" ")}"/>`;
-    const pi = res && !testing ? (res.pi ? `R15 ${iso(fmtR(res.r15))} · R60 ${iso(fmtR(res.r60))} · PI ${iso(res.pi.toFixed(1))}`
-      : T("Hold a test for 60 s to get the polarization index.")) : T("Drag the clips onto terminals, then press TEST.");
+    const pi = res && !testing ? (res.pi ? `R15 ${iso(fmtR(res.r15))} · R60 ${iso(fmtR(res.r60))} · R60/R15 ${iso(res.pi.toFixed(1))}`
+      : T("Hold a test for 60 s to get the absorption ratio (R60/R15).")) : T("Drag the clips onto terminals, then press TEST.");
     s += `<text class="lab tiny ink" x="610" y="580">${esc(pi)}</text>`;
     return s;
   }
