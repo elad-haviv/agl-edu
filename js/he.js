@@ -590,7 +590,7 @@ AGL.HE.STR = {
   "output": "יציאה",
   "Discharging the cable: {v}": "פורק את הכבל: {v}",
   "Insulation tester": "בודק בידוד",
-  "Hold a test for 60 s to get the polarization index.": "החזיקו בדיקה 60 שניות כדי לקבל את מקדם הקיטוב.",
+  "Hold a test for 60 s to get the absorption ratio (R60/R15).": "החזיקו בדיקה 60 שניות כדי לקבל את יחס הספיגה (R60/R15).",
   "Drag the clips onto terminals, then press TEST.": "גררו את התפסים אל ההדקים, ואז לחצו על בדיקה.",
   "Test voltage {v}, click to change": "מתח בדיקה {v}, לחצו לשינוי",
   "Stop the test": "עצרו את הבדיקה",

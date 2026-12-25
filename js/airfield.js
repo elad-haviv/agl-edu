@@ -184,11 +184,11 @@
       });
       const g = group("signs");
       const sx = x + 22;
-      el("rect", { x: sx, y: 286, width: 14, height: 13, fill: "var(--sign-black)", stroke: "var(--sign-yellow)", "stroke-width": 1, class: "light" }, g);
-      const t1 = el("text", { x: sx + 7, y: 296, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--sign-yellow)", "font-family": "Barlow Condensed, Arial Narrow, sans-serif", class: "light" }, g);
+      el("rect", { x: sx + 33, y: 286, width: 14, height: 13, fill: "var(--sign-black)", stroke: "var(--sign-yellow)", "stroke-width": 1, class: "light" }, g);
+      const t1 = el("text", { x: sx + 40, y: 296, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--sign-yellow)", "font-family": "Barlow Condensed, Arial Narrow, sans-serif", class: "light" }, g);
       t1.textContent = n ? "B" : "A";
-      el("rect", { x: sx + 15, y: 286, width: 32, height: 13, fill: "var(--sign-red)", class: "light" }, g);
-      const t2 = el("text", { x: sx + 31, y: 296, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--sign-white)", "font-family": "Barlow Condensed, Arial Narrow, sans-serif", class: "light" }, g);
+      el("rect", { x: sx, y: 286, width: 32, height: 13, fill: "var(--sign-red)", class: "light" }, g);
+      const t2 = el("text", { x: sx + 16, y: 296, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--sign-white)", "font-family": "Barlow Condensed, Arial Narrow, sans-serif", class: "light" }, g);
       t2.textContent = "09-27";
     });
 

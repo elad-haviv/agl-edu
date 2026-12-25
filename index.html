@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Heebo:wght@500;700;800&display=swap">
 <!-- Bump ?v= on every release so browsers and CDNs fetch the new CSS and JS -->
-<link rel="stylesheet" href="css/agl.css?v=20261110">
+<link rel="stylesheet" href="css/agl.css?v=20261225">
 </head>
 <body>
 
@@ -215,7 +215,7 @@
         <details class="more">
           <summary>Model assumptions</summary>
           <div class="prose">
-            <p>Lamp loads are modelled as fixed resistances reflected through transformers of 85 % efficiency. An open-secondary transformer is modelled as a reactive impedance 2.5 times its loaded value, standing in for the saturated magnetising branch. The earth path between two faults is taken as 8 Ω. Real values depend on the transformer, the soil and the regulator, so treat the numbers as trends, not predictions.</p>
+            <p>Lamp loads are modelled as fixed resistances reflected through transformers, at an efficiency of 88 % for halogen and 75 % for LED. An open-secondary transformer is modelled as a reactive impedance 2.5 times its loaded value, standing in for the saturated magnetising branch. The earth path between two faults is taken as 8 Ω. Real values depend on the transformer, the soil and the regulator, so treat the numbers as trends, not predictions.</p>
             <p>Relative intensity per step follows a typical halogen curve: B1 ≈ 0.15 %, B2 ≈ 1.2 %, B3 ≈ 5 %, B4 ≈ 25 %, B5 = 100 %.</p>
           </div>
         </details>
@@ -419,10 +419,10 @@
           <li>Agree the work with air traffic control or operations, and confirm which circuits will be dark and for how long.</li>
           <li>Switch the circuit to local control at the vault, so the tower or ALCMS cannot switch it on.</li>
           <li>Switch the CCR off, open its input breaker on the LV switchboard, and fit your personal lock and tag.</li>
-          <li>Open the series cutout and prove the field side dead with a suitably rated detector.</li>
-          <li>For interleaved circuits, identify the partner circuit. Isolate it too if your work touches shared light bases or trenches.</li>
           <li>Stand on the insulating mat, wear insulated gloves rated for the voltage, and wear arc-rated clothing for switchboard work as the arc-flash study requires.</li>
-          <li>To restore: remove locks, close the cutout, run the CCR through every step and check the current, return to remote control and confirm with the tower.</li>
+          <li>Check with a true-RMS clamp meter that the output cable carries no current. Only then open the series cutout, and test the field side for absence of voltage with a suitably rated detector. Check both instruments before and after: the detector on a known live circuit, the clamp meter on one that carries current. Then discharge and earth the cable by the site's procedure.</li>
+          <li>For interleaved circuits, identify the partner circuit. Isolate it too if your work touches shared light bases or trenches.</li>
+          <li>To restore: confirm everyone is clear, remove earths and locks, close the cutout, run the CCR through every step and check the current, return to remote control and confirm with the tower.</li>
         </ol>
         <h4>Routine checks in the vault</h4>
         <div class="table-wrap">
@@ -659,10 +659,11 @@
         <ol class="prose steps">
           <li>Get the circuit released by air traffic control or the operations authority. Agree how the area is protected while it is dark.</li>
           <li>Set the CCR to off and switch it to local control, so the ALCMS cannot turn it back on.</li>
-          <li>Open the CCR input supply and lock it out. Open the series cutout or output disconnect between the CCR and the field circuit.</li>
-          <li>Apply your personal lock and tag to both. Prove the output dead with a suitably rated detector, testing the detector before and after.</li>
+          <li>Wear insulated gloves rated for the voltage. Open the CCR input supply and lock it out. Check with a true-RMS clamp meter that the output cable carries no current. Only then open the series cutout or output disconnect between the CCR and the field circuit.</li>
+          <li>Apply your personal lock and tag to both. Test the output for absence of voltage with a suitably rated detector: a broken loop carries no current but can still hold thousands of volts. Check both instruments before and after: the detector on a known live circuit, the clamp meter on one that carries current. Then discharge and earth the cable by the site's procedure.</li>
+          <li>At a light base, repeat the current check with the clamp meter before you open a connector. A voltage detector alone is not enough there: near the middle of a series loop it may show nothing while current still flows.</li>
           <li>After any insulation test, discharge the cable to earth: a few kilometres of cable holds a charge that can bite.</li>
-          <li>Before re-energising: remove earths, run an insulation test, confirm all personnel are clear of the field circuit, then restore in reverse order.</li>
+          <li>Before re-energising: confirm everyone is clear of the field circuit, remove earths, run an insulation test, discharge the cable, then restore in reverse order.</li>
         </ol>
       </article>
 
@@ -676,6 +677,7 @@
       <article class="lesson">
         <h3>Find the short</h3>
         <p class="lede-small">A runway edge circuit has a short to earth somewhere along its loop. Make it safe, clip the insulation tester on, split the loop at the light bases and test each piece until you find the short. Every action costs the time it would take on the airfield.</p>
+        <p class="lede-small game-safety"><strong>In the field, prove it dead first.</strong> The simulator does not ask for the current and voltage checks. On a real circuit, always do them after lockout, as in the safe isolation steps at the start of this module.</p>
         <details class="more">
           <summary>How to play</summary>
           <div class="prose">
@@ -687,7 +689,7 @@
               <li>Plug everything back in and prove the whole loop from the vault to finish.</li>
               <li>Difficulty: Easy has one fault that shows at any test voltage. Medium may hide it as a dry crack that only breaks down at 2500 V or more. Hard has two to five faults, sometimes more than one in the same base, so a section can still read low after you fix one.</li>
             </ol>
-            <p>Tip: hold a test for a full minute to get the polarization index. Healthy insulation keeps rising (PI about 2); a wet fault stays flat. Some faults are dry cracks that only show at 2500 V or more. When you open a base, look before you test: a burnt, tracked connector boot or a scorched, swollen transformer gives the fault away. Old tape, rust and mud look bad but are usually harmless, and a buried cable fault cannot be seen at all.</p>
+            <p>Tip: hold a test for a full minute to get the absorption ratio, R60/R15. Healthy insulation keeps rising (a ratio of about 2); a wet fault stays flat. Some faults are dry cracks that only show at 2500 V or more. When you open a base, look before you test: a burnt, tracked connector boot or a scorched, swollen transformer gives the fault away. Old tape, rust and mud look bad but are usually harmless, and a buried cable fault cannot be seen at all.</p>
           </div>
         </details>
         <div id="fg" class="fg-game" data-mode="short">
@@ -719,6 +721,7 @@
       <article class="lesson">
         <h3>Find the open circuit</h3>
         <p class="lede-small">The CCR on a runway edge circuit trips on open circuit and every light is out: the loop is broken somewhere. Make it safe, bond one end of the loop to earth with an earthing jumper, then work along the circuit with the tester on its continuity range until you find the break.</p>
+        <p class="lede-small game-safety"><strong>In the field, prove it dead first.</strong> The simulator does not ask for the current and voltage checks. On a real circuit, always do them after lockout, as in the safe isolation steps at the start of this module.</p>
         <details class="more">
           <summary>How to play</summary>
           <div class="prose">
@@ -761,6 +764,7 @@
       <article class="lesson">
         <h3>Lighting fault simulator</h3>
         <p class="lede-small">The runway edge lighting is live: every light on the map shows whether it is on. Read the pattern of dark lights and the CCR's alarms, then find and fix every fault, from a burnt-out lamp to the CCR itself, and put the lighting back in service.</p>
+        <p class="lede-small game-safety"><strong>In the field, prove it dead first.</strong> The simulator does not ask for the current and voltage checks. On a real circuit, always do them after lockout, as in the safe isolation steps at the start of this module.</p>
         <details class="more">
           <summary>How to play</summary>
           <div class="prose">
@@ -768,7 +772,7 @@
               <li>Read the map first. One light out points at that light: lamp, fitting, secondary connector or transformer. Every light on a circuit out points at the CCR or the loop. Every other light out on an interleaved edge is one whole circuit.</li>
               <li>In the vault, the CCR shows its step, current and alarms. Clamp the meter on its output to read the true current: a CCR out of calibration still displays 6.6 A. A dark display means no control power: check the control fuse.</li>
               <li>To test the CCR itself, lock it out, pull the cutout plug (the CCR side is then shorted) and switch it on. A healthy CCR regulates into the short; one that still trips on open circuit has a faulty control board.</li>
-              <li>At a light, change the lamp or the fitting from above. Open the base to unplug the secondary connector and measure each side on the continuity range: the lamp side reads about 1.4 Ω, the transformer secondary about 0.3 Ω. Far less means shorted turns.</li>
+              <li>At a light, change the lamp or the fitting from above. Open the base to unplug the secondary connector and measure each side on the continuity range: a good lamp reads about 0.3 Ω when it is cold (much more when hot), and the transformer secondary about 0.3 Ω. A secondary that reads far less has shorted turns.</li>
               <li>A single short to earth leaves every light on and only raises the earth fault alarm, because the series loop floats. Two shorts to earth make a path through the ground: the lights between them go dark, while the rest stay on. Find both with the insulation tester.</li>
               <li>Interleaved circuits may be fed from two vaults, one at each end of the runway. Where a vault has a standby CCR, lock out and use the changeover switch to put a circuit on the standby: the lighting comes back at once and the duty CCR can be repaired out of circuit.</li>
               <li>Lock out before any work and remake every joint and remove every jumper before you switch on again. The job is done when every light is on and every alarm is clear.</li>
@@ -918,22 +922,22 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="js/data.js?v=20261110"></script>
-<script src="js/detail-data.js?v=20261110"></script>
-<script src="js/vault-data.js?v=20261110"></script>
-<script src="js/he.js?v=20261110"></script>
-<script src="js/he-static.js?v=20261110"></script>
-<script src="js/i18n.js?v=20261110"></script>
-<script src="js/airfield.js?v=20261110"></script>
-<script src="js/circuit.js?v=20261110"></script>
-<script src="js/calc.js?v=20261110"></script>
-<script src="js/learn.js?v=20261110"></script>
-<script src="js/detail3d.js?v=20261110"></script>
-<script src="js/vault.js?v=20261110"></script>
-<script src="js/vault3d.js?v=20261110"></script>
-<script src="js/faultgame.js?v=20261110"></script>
-<script src="js/flows.js?v=20261110"></script>
-<script src="js/ccr.js?v=20261110"></script>
-<script src="js/app.js?v=20261110"></script>
+<script src="js/data.js?v=20261225"></script>
+<script src="js/detail-data.js?v=20261225"></script>
+<script src="js/vault-data.js?v=20261225"></script>
+<script src="js/he.js?v=20261225"></script>
+<script src="js/he-static.js?v=20261225"></script>
+<script src="js/i18n.js?v=20261225"></script>
+<script src="js/airfield.js?v=20261225"></script>
+<script src="js/circuit.js?v=20261225"></script>
+<script src="js/calc.js?v=20261225"></script>
+<script src="js/learn.js?v=20261225"></script>
+<script src="js/detail3d.js?v=20261225"></script>
+<script src="js/vault.js?v=20261225"></script>
+<script src="js/vault3d.js?v=20261225"></script>
+<script src="js/faultgame.js?v=20261225"></script>
+<script src="js/flows.js?v=20261225"></script>
+<script src="js/ccr.js?v=20261225"></script>
+<script src="js/app.js?v=20261225"></script>
 </body>
 </html>
